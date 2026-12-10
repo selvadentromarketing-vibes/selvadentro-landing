@@ -18,7 +18,7 @@ window.SV_CONFIG = {
 
   // Videos (ruta relativa a la landing). Súbelos a landing/assets/.
   video: { es: "assets/vsl-es.mp4", en: "assets/vsl-en.mp4" },
-  poster: { es: "assets/poster.jpg", en: "assets/poster.jpg" },
+  poster: { es: "assets/poster-es.jpg", en: "assets/poster-en.jpg" },
 
   // Aviso de privacidad
   privacyUrl: "https://selvadentro.mx/aviso-de-privacidad"
