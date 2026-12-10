@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listo · Selvadentro</title>
+<meta name="description" content="Recorrido privado por Selvadentro: 9 cenotes, 65 % selva, lotes desde 400 m². Te recogemos en tu hotel.">
+<meta property="og:title" content="Listo · Selvadentro">
+<meta property="og:description" content="Recorrido privado por Selvadentro: 9 cenotes, 65 % selva, lotes desde 400 m². Te recogemos en tu hotel.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex,nofollow">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<main class="thanks">
+  <span class="logo" style="font-size:24px">Selvadentro</span>
+  <div class="card">
+    <h1>Listo. Tu recorrido está en camino.</h1>
+    <p>Un asesor te escribe por WhatsApp en los próximos minutos para confirmar la hora y el punto de encuentro.</p>
+    <ol><li>Guarda nuestro número para que no se pierda el mensaje.</li><li>Trae traje de baño, toalla y repelente biodegradable.</li><li>Calcula hora y media para conocer la selva, los lotes y un cenote.</li></ol>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var C = window.SV_CONFIG || {}, lead = {};
+  try { lead = JSON.parse(sessionStorage.getItem('sv_lead') || '{}') } catch (e) {}
+  var a = document.getElementById('wa');
+  var text = lead.name ? SV_T.msg(lead) : '';
+  if (C.whatsapp) a.href = 'https://wa.me/' + C.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
+  else a.style.display = 'none';
+  // Conversión: solo una vez por lead
+  if (lead.email && !sessionStorage.getItem('sv_converted')) {
+    sessionStorage.setItem('sv_converted', '1');
+    SV_track('Lead', { content_name: 'Recorrido Selvadentro', num_people: lead.people });
+    SV_track('Schedule', { content_name: 'Recorrido Selvadentro' });
+    if (window.gtag && C.googleAdsConversion) gtag('event', 'conversion', { send_to: C.googleAdsConversion });
+  }
+})();
+</script>
+</body>
+</html>

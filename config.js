@@ -1,0 +1,25 @@
+/* ===== Selvadentro · Landing VSL · CONFIGURACIÓN =====
+   Lo único que hay que tocar para salir en pauta. */
+window.SV_CONFIG = {
+  // WhatsApp de ventas, solo dígitos con lada país. Ej: "529841234567"
+  whatsapp: "",
+
+  // URL del Inbound Webhook de GHL (Automation → Workflow → trigger "Inbound Webhook").
+  // Si queda vacío, el lead se manda directo a WhatsApp con su recorrido prellenado.
+  webhookUrl: "",
+
+  // Meta Pixel ID (solo números). Vacío = no se carga.
+  metaPixelId: "",
+
+  // Google Ads / GA4: "AW-XXXXXXX" o "G-XXXXXXX". Vacío = no se carga.
+  googleTagId: "",
+  // Etiqueta de conversión de Google Ads ("AW-XXXX/abcDEF"), se dispara en la página de gracias.
+  googleAdsConversion: "",
+
+  // Videos (ruta relativa a la landing). Súbelos a landing/assets/.
+  video: { es: "assets/vsl-es.mp4", en: "assets/vsl-en.mp4" },
+  poster: { es: "assets/poster.jpg", en: "assets/poster.jpg" },
+
+  // Aviso de privacidad
+  privacyUrl: "https://selvadentro.mx/aviso-de-privacidad"
+};

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selvadentro · The best part of Tulum is in the jungle</title>
+<meta name="description" content="Private tour of Selvadentro: 9 cenotes, 65% jungle, lots from 400 m². Hotel pickup included.">
+<meta property="og:title" content="Selvadentro · The best part of Tulum is in the jungle">
+<meta property="og:description" content="Private tour of Selvadentro: 9 cenotes, 65% jungle, lots from 400 m². Hotel pickup included.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="es" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../config.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">Selvadentro</span><span class="tag">Tulum, inland</span></div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">In Tulum this week?</p>
+  <h1><span>The best part of Tulum isn’t the beach.</span> <span>It’s twenty minutes inland, in the jungle.</span></h1>
+  <div class="vsl">
+    <video playsinline muted></video>
+    <div class="empty">Video coming soon</div>
+    <button class="sound" type="button"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg> Tap to turn on sound</button>
+    <button class="play" type="button" aria-label="Play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M0 0l16 9-16 9z" fill="#fff"/></svg></button>
+    <div class="bar">
+      <p class="quote">“If you’re here, you already know the best part of Tulum isn’t the beach.”</p>
+      <div class="meta"><span class="who">Juan Cámara · Developer of Selvadentro</span><span class="clock">0:00 / 2:00</span></div>
+      <div class="prog"><i></i></div>
+    </div>
+  </div>
+  <div class="cta-row"><a class="btn" href="#agenda">Book your tour for today</a><small>90 minutes · hotel pickup · bring your swimsuit</small></div>
+</div></section>
+
+<section class="stats"><div class="wrap"><div class="stat"><b>9 cenotes</b><span>inside a single project</span></div><div class="stat"><b>65% jungle</b><span>two stories max, by design</span></div><div class="stat"><b>From 400 m²</b><span>about 4,300 sq ft, to build your home</span></div><div class="stat"><b>48 months</b><span>interest-free developer financing</span></div></div></section>
+
+<section class="book" id="agenda"><div class="wrap">
+  <div class="pitch">
+    <p class="eyebrow">Private tour</p>
+    <h2>See it before you fly home.</h2>
+    <p>An advisor confirms on WhatsApp and picks you up at your hotel, or meets you at our office. You walk the jungle, see the lots, and swim in a cenote.</p>
+    <ul class="checks"><li>An hour and a half, free of charge</li><li>Pay in USD into a US trust account · refundable reservation for 15 days</li><li>Phase 1 of 4 · delivery in 2029</li></ul>
+    <div class="credits"><small>Developed and designed by</small><div>JJF Creando · Maat Handasa · AMA Estudio</div></div>
+  </div>
+
+  <form class="panel" id="booking" novalidate>
+    <h3>Pick your day and time</h3>
+    <span class="lbl">Choose a day</span>
+    <div class="days"></div>
+    <span class="lbl">Choose a time (9:00 AM to 4:00 PM)</span>
+    <div class="times"><button type="button" class="time" data-h="9">9:00 AM</button><button type="button" class="time" data-h="10">10:00 AM</button><button type="button" class="time" data-h="11">11:00 AM</button><button type="button" class="time" data-h="12">12:00 PM</button><button type="button" class="time" data-h="13">1:00 PM</button><button type="button" class="time" data-h="14">2:00 PM</button><button type="button" class="time" data-h="15">3:00 PM</button><button type="button" class="time" data-h="16">4:00 PM</button></div>
+
+    <h3 style="margin-top:20px">How many people are coming?</h3>
+    <div class="count" style="margin-top:8px"><button type="button" data-minus aria-label="-">−</button><output>2</output><button type="button" data-plus aria-label="+">+</button></div>
+
+    <h3 style="margin-top:20px">Where should we meet?</h3>
+    <div class="pills" style="margin-top:8px"><button type="button" class="pill" data-meet="hotel">Pick me up at my hotel</button><button type="button" class="pill" data-meet="office">I’ll meet you at your office</button></div>
+    <div class="hotel-row"><label class="lbl" for="hotel">Your hotel or area</label><input id="hotel" name="hotel" placeholder="e.g. a hotel in Aldea Zamá" autocomplete="off"></div>
+
+    <div class="grid2">
+      <div><label class="lbl" for="residence">Where do you live?</label><select id="residence" name="residence"><option value="">Select</option><option>United States</option><option>Canada</option><option>Mexico</option><option>Europe</option><option>Latin America</option><option>Other</option></select></div>
+      <div><label class="lbl" for="budget">Approximate budget (USD)</label><select id="budget" name="budget"><option value="">Select</option><option>Under $100K</option><option>$100K – $200K</option><option>$200K – $300K</option><option>Over $300K</option><option>Not sure yet</option></select></div>
+    </div>
+
+    <p class="req"><em>*</em> Required fields</p>
+    <label class="lbl" for="name">Full name <em>*</em></label><input id="name" name="name" autocomplete="name" required>
+    <div class="grid2">
+      <div><label class="lbl" for="phone">WhatsApp (with country code) <em>*</em></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 …" required></div>
+      <div><label class="lbl" for="email">Email <em>*</em></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    </div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="summary"><b>Your tour:</b> <span></span></div>
+    <button class="submit" type="submit">Book my tour</button>
+    <p class="err" role="alert"></p>
+    <p class="fine">We’ll message you on WhatsApp to confirm the time. No obligation to buy.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>Selvadentro · Tulum, Quintana Roo, Mexico</span><a data-privacy href="#">Privacy notice</a></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
