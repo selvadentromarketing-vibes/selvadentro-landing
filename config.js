@@ -2,14 +2,14 @@
    Lo único que hay que tocar para salir en pauta. */
 window.SV_CONFIG = {
   // WhatsApp de ventas, solo dígitos con lada país. Ej: "529841234567"
-  whatsapp: "",
+  whatsapp: "5219994890828",
 
   // URL del Inbound Webhook de GHL (Automation → Workflow → trigger "Inbound Webhook").
   // Si queda vacío, el lead se manda directo a WhatsApp con su recorrido prellenado.
-  webhookUrl: "",
+  webhookUrl: "https://services.leadconnectorhq.com/hooks/crN2IhAuOBAl7D8324yI/webhook-trigger/0cf6ff5c-5391-49c6-ad3c-bffce738c433",
 
   // Meta Pixel ID (solo números). Vacío = no se carga.
-  metaPixelId: "",
+  metaPixelId: "680727997874671",
 
   // Google Ads / GA4: "AW-XXXXXXX" o "G-XXXXXXX". Vacío = no se carga.
   googleTagId: "",
