@@ -57,6 +57,16 @@
       }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', C.metaPixelId); fbq('track', 'PageView');
     }
+    if (C.clarityId) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', C.clarityId);
+      var q = new URLSearchParams(location.search);
+      clarity('set', 'lang', document.documentElement.lang || 'es');
+      ['utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (q.get(k)) clarity('set', k, q.get(k)) });
+    }
     if (C.googleTagId) {
       var s = document.createElement('script'); s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.googleTagId; document.head.appendChild(s);
@@ -65,8 +75,10 @@
       gtag('js', new Date()); gtag('config', C.googleTagId);
     }
   }
+  var STD = ['PageView', 'Lead', 'Schedule', 'Contact', 'ViewContent', 'CompleteRegistration'];
   window.SV_track = function (name, data) {
-    if (window.fbq) fbq('track', name, data || {});
+    if (window.fbq) fbq(STD.indexOf(name) > -1 ? 'track' : 'trackCustom', name, data || {});
+    if (window.clarity) clarity('event', name);
     if (window.gtag) gtag('event', name === 'Lead' ? 'generate_lead' : name, data || {});
   };
   loadTracking();
@@ -103,7 +115,9 @@
         if (!marks[p] && v.currentTime / v.duration * 100 >= p) { marks[p] = 1; SV_track('VideoProgress_' + p) }
       });
     });
+    var played = false;
     var start = function (withSound) {
+      if (!played) { played = true; SV_track('VideoPlayClick') }
       if (withSound) { v.muted = false; box.querySelector('.sound').style.display = 'none' }
       v.play().catch(function () {});
       box.classList.add('playing');
@@ -184,6 +198,21 @@
   render();
 
   var err = form.querySelector('.err');
+  /* ---------- embudo del formulario (Clarity + Pixel) ---------- */
+  var once = {}, fire = function (n) { if (!once[n]) { once[n] = 1; SV_track(n) } };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, o) {
+      es.forEach(function (x) { if (x.isIntersecting) { fire('FormView'); o.disconnect() } });
+    }, { threshold: 0.3 }).observe(form);
+  }
+  form.addEventListener('click', function () { fire('FormStart') }, true);
+  form.addEventListener('input', function () { fire('FormStart') }, true);
+  var errSeen = {};
+  new MutationObserver(function () {
+    var m = err.textContent.trim();
+    if (m && !errSeen[m]) { errSeen[m] = 1; SV_track('FormError'); if (window.clarity) clarity('set', 'form_error', m.slice(0, 60)) }
+  }).observe(err, { childList: true, characterData: true, subtree: true });
+  form.addEventListener('submit', function () { SV_track('FormSubmitTry') }, true);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     err.textContent = '';
