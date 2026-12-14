@@ -11,6 +11,9 @@ window.SV_CONFIG = {
   // Meta Pixel ID (solo números). Vacío = no se carga.
   metaPixelId: "680727997874671",
 
+   // Microsoft Clarity (mapas de calor y grabaciones). ID del proyecto. Vacío = no se carga.
+   clarityId: "zszyeamlyv",
+
   // Google Ads / GA4: "AW-XXXXXXX" o "G-XXXXXXX". Vacío = no se carga.
   googleTagId: "",
   // Etiqueta de conversión de Google Ads ("AW-XXXX/abcDEF"), se dispara en la página de gracias.
