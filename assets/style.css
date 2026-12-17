@@ -116,10 +116,13 @@ footer .wrap{max-width:none;padding:14px 40px;display:flex;justify-content:space
   .vsl .empty{top:calc(50% + 32px)}
   .stats .wrap{grid-template-columns:1fr 1fr;gap:18px}
   .book .wrap{grid-template-columns:1fr}
-  .panel{padding:20px 14px}
+  .panel{padding:20px 14px;order:-1}
+  .book{padding-top:28px}
   .days{gap:4px}
   .times{grid-template-columns:repeat(4,1fr);gap:4px}
   .grid2{grid-template-columns:1fr}
   .thanks{padding:32px 18px}
   .thanks .card{padding:24px 20px;margin-top:28px}
 }
+.panel .count{margin-top:2px}
+.panel .submit{margin-top:16px}
