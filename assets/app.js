@@ -19,9 +19,8 @@
       thanks: 'gracias.html',
       hotel: 'Recoger en hotel', office: 'En oficinas',
       msg: function (d) {
-        return 'Hola, soy ' + d.name + '. Acabo de agendar un recorrido en Selvadentro: ' +
-          d.day_label + ' a las ' + d.time + ', ' + d.people + ' personas. ' +
-          (d.meet === 'hotel' ? 'Recoger en: ' + (d.hotel || '—') : 'Nos vemos en sus oficinas') + '.';
+        return 'Hola, soy ' + d.name + '. Acabo de agendar un recorrido en Selvadentro para el ' +
+          d.day_label + ', somos ' + d.people + '. ¿A qué hora y dónde nos vemos?';
       }
     },
     en: {
@@ -38,9 +37,8 @@
       thanks: 'thanks.html',
       hotel: 'Hotel pickup', office: 'At the office',
       msg: function (d) {
-        return 'Hi, I\'m ' + d.name + '. I just booked a Selvadentro tour: ' +
-          d.day_label + ' at ' + d.time + ', ' + d.people + ' people. ' +
-          (d.meet === 'hotel' ? 'Pickup at: ' + (d.hotel || '—') : 'Meeting at your office') + '.';
+        return 'Hi, I\'m ' + d.name + '. I just booked a Selvadentro tour for ' +
+          d.day_label + ', ' + d.people + ' of us. What time and where should we meet?';
       }
     }
   }[LANG];
@@ -141,7 +139,7 @@
     return p;
   };
   var now = nowParts();
-  var state = { dayIdx: 0, time: null, people: 2, meet: 'hotel' };
+  var state = { dayIdx: 0, people: 2 };
   var days = [];
   var base = Date.UTC(now.year, now.month - 1, now.day);
   // si ya pasó el último horario de hoy, el primer día es mañana
@@ -160,40 +158,14 @@
     dayWrap.appendChild(b);
   });
 
-  var timeBtns = form.querySelectorAll('.time');
-  timeBtns.forEach(function (b) {
-    b.addEventListener('click', function () { state.time = b.dataset.h; render() });
-  });
-
   form.querySelector('[data-minus]').addEventListener('click', function () { state.people = Math.max(1, state.people - 1); render() });
   form.querySelector('[data-plus]').addEventListener('click', function () { state.people = Math.min(12, state.people + 1); render() });
 
-  var hotelRow = form.querySelector('.hotel-row');
-  form.querySelectorAll('.pill').forEach(function (p) {
-    p.addEventListener('click', function () { state.meet = p.dataset.meet; render() });
-  });
-
-  function label(h) {
-    var n = +h;
-    if (LANG === 'es') return (n > 12 ? n - 12 : n) + ':00 ' + (n >= 12 ? 'pm' : 'am');
-    return (n > 12 ? n - 12 : n) + ':00 ' + (n >= 12 ? 'PM' : 'AM');
-  }
   function dayLabel(d) { return (d.isToday ? T.today + ' ' : d.dow + ' ') + d.n + ' ' + d.mon }
 
   function render() {
     dayWrap.querySelectorAll('.day').forEach(function (b, i) { b.classList.toggle('sel', i === state.dayIdx) });
-    var d = days[state.dayIdx];
-    timeBtns.forEach(function (b) {
-      var past = d.isToday && +b.dataset.h <= nowParts().hour;
-      b.disabled = past;
-      if (past && state.time === b.dataset.h) state.time = null;
-      b.classList.toggle('sel', state.time === b.dataset.h);
-    });
     form.querySelector('.count output').textContent = state.people + ' ' + (state.people === 1 ? T.person : T.people);
-    form.querySelectorAll('.pill').forEach(function (p) { p.classList.toggle('sel', p.dataset.meet === state.meet) });
-    hotelRow.style.display = state.meet === 'hotel' ? '' : 'none';
-    form.querySelector('.summary span').textContent =
-      dayLabel(d) + ' · ' + (state.time ? label(state.time) : '—') + ' · ' + state.people + ' ' + (state.people === 1 ? T.person : T.people);
   }
   render();
 
@@ -217,10 +189,8 @@
     e.preventDefault();
     err.textContent = '';
     if (form.elements['website'].value) return; // honeypot
-    var name = form.elements['name'].value.trim(), phone = form.elements['phone'].value.trim(), email = form.elements['email'].value.trim(), hotel = form.elements['hotel'].value.trim();
+    var name = form.elements['name'].value.trim(), phone = form.elements['phone'].value.trim(), email = form.elements['email'].value.trim();
     var digits = phone.replace(/\D/g, '');
-    if (!state.time) { err.textContent = T.errTime; return }
-    if (state.meet === 'hotel' && !hotel) { err.textContent = T.errHotel; form.elements['hotel'].focus(); return }
     if (name.split(/\s+/).length < 2) { err.textContent = T.errName; form.elements['name'].focus(); return }
     if (digits.length < 10) { err.textContent = T.errPhone; form.elements['phone'].focus(); return }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = T.errEmail; form.elements['email'].focus(); return }
@@ -231,11 +201,9 @@
     var data = {
       name: name, first_name: parts[0], last_name: parts.slice(1).join(' '),
       phone: phone, email: email,
-      tour_date: d.iso, tour_time: label(state.time), tour_datetime: d.iso + 'T' + ('0' + state.time).slice(-2) + ':00:00-05:00',
-      day_label: dayLabel(d), time: label(state.time),
-      people: state.people, meet: state.meet, meet_label: state.meet === 'hotel' ? T.hotel : T.office,
-      hotel: state.meet === 'hotel' ? hotel : '',
-      residence: form.elements['residence'].value, budget: form.elements['budget'].value,
+      tour_date: d.iso, tour_time: '', tour_datetime: d.iso,
+      day_label: dayLabel(d), time: '',
+      people: state.people, meet: '', meet_label: '', hotel: '', residence: '', budget: '',
       language: LANG, source: 'landing-vsl-tulum', page: location.href.split('?')[0]
     };
     for (var k in attr) data[k] = attr[k];
