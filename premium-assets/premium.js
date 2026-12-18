@@ -19,8 +19,19 @@
     window.gtag = function () { dataLayer.push(arguments) };
     gtag('js', new Date()); gtag('config', C.googleTagId);
   }
+  if (C.clarityId) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', C.clarityId);
+    clarity('set', 'landing', 'premium-' + VARIANT);
+    var cq = new URLSearchParams(location.search);
+    ['utm_campaign', 'utm_content'].forEach(function (k) { if (cq.get(k)) clarity('set', k, cq.get(k)) });
+  }
   function track(name, data) {
     data = data || {}; data.variant = VARIANT;
+    if (window.clarity) clarity('event', name);
     if (window.fbq) fbq(/^(Lead|ViewContent|Contact)$/.test(name) ? 'track' : 'trackCustom', name, data);
     if (window.gtag) gtag('event', name === 'Lead' ? 'generate_lead' : name, data);
   }
@@ -81,6 +92,8 @@
   var form = document.getElementById('lead-form');
   if (!form) return;
   var err = form.querySelector('.err'), E = form.elements;
+  var fStarted = false, fstart = function () { if (!fStarted) { fStarted = true; track('FormStart') } };
+  form.addEventListener('focusin', fstart); form.addEventListener('input', fstart);
   form.addEventListener('submit', function (e) {
     e.preventDefault(); err.textContent = '';
     if (E['website'].value) return;
