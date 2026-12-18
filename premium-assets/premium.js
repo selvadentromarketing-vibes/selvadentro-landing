@@ -1,7 +1,7 @@
 /* Selvadentro · Premium lots landings (Variant A / B) */
 (function () {
   var C = window.SV_CONFIG || {};
-  var body = document.body, VARIANT = body.dataset.variant || '';
+  var body = document.body, VARIANT = body.dataset.variant || '', OFFER = body.dataset.offer || 'premium-lots';
 
   /* ---------- tracking ---------- */
   if (C.metaPixelId) {
@@ -49,13 +49,15 @@
     try { lead = JSON.parse(sessionStorage.getItem('sv_premium_lead') || '{}') } catch (e) {}
     var wa = document.getElementById('wa');
     if (C.whatsapp) {
-      var txt = 'Hi' + (lead.first_name ? ', I\'m ' + lead.first_name : '') +
-        '. I just asked for the Selvadentro premium lots and I\'d like to see what\'s available.';
+      var txt = 'Hi' + (lead.first_name ? ', I\'m ' + lead.first_name : '') + (OFFER === 'call-15min'
+        ? '. I just booked a 15-minute call about Selvadentro' + (lead.call_time ? ' (' + lead.call_time.toLowerCase() + ' works best)' : '') + '.'
+        : '. I just asked for the Selvadentro premium lots and I\'d like to see what\'s available.');
       wa.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(txt);
     } else wa.style.display = 'none';
     if (lead.email && !sessionStorage.getItem('sv_premium_converted')) {
       sessionStorage.setItem('sv_premium_converted', '1');
-      track('Lead', { content_name: 'Premium lots', residence: lead.residence, timeline: lead.timeline });
+      track('Lead', { content_name: OFFER === 'call-15min' ? '15-min call' : 'Premium lots', residence: lead.residence });
+      if (OFFER === 'call-15min') track('Schedule', { content_name: '15-min call' });
       if (window.gtag && C.googleAdsConversion) gtag('event', 'conversion', { send_to: C.googleAdsConversion });
     }
     return;
@@ -106,10 +108,10 @@
     var parts = name.split(/\s+/);
     var data = {
       name: name, first_name: parts[0], last_name: parts.slice(1).join(' '), email: email, phone: phone,
-      residence: E['residence'].value, timeline: E['timeline'].value,
-      offer: 'premium-lots', variant: VARIANT, language: 'en',
-      source: 'landing-premium-' + VARIANT.toLowerCase(), page: location.href.split('?')[0]
+      offer: OFFER, variant: VARIANT, language: 'en',
+      source: body.dataset.source || ('landing-premium-' + VARIANT.toLowerCase()), page: location.href.split('?')[0]
     };
+    form.querySelectorAll('select').forEach(function (sel) { data[sel.name] = sel.value });
     for (var k in attr) data[k] = attr[k];
     try { sessionStorage.setItem('sv_premium_lead', JSON.stringify(data)) } catch (e) {}
     var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
