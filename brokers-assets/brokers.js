@@ -49,13 +49,13 @@
     var lead = {};
     try { lead = JSON.parse(sessionStorage.getItem('sv_brokers_lead') || '{}') } catch (e) {}
     var wa = document.getElementById('wa');
-    if (C.whatsapp) {
+    if (C.brokersWhatsapp) {
       var who = lead.first_name ? (ES ? ', soy ' : ', I\'m ') + lead.first_name : '';
       var firm = lead.brokerage ? (ES ? ' de ' : ' from ') + lead.brokerage : '';
       var txt = ES
         ? 'Hola' + who + firm + '. Soy broker y acabo de dejar mis datos para conocer el programa de brokers de Selvadentro y agendar un recorrido.'
         : 'Hi' + who + firm + '. I\'m a broker and just left my details to learn about the Selvadentro broker program and book a tour.';
-      wa.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(txt);
+      wa.href = 'https://wa.me/' + C.brokersWhatsapp + '?text=' + encodeURIComponent(txt);
     } else wa.style.display = 'none';
     if (lead.email && !sessionStorage.getItem('sv_brokers_converted')) {
       sessionStorage.setItem('sv_brokers_converted', '1');
@@ -121,13 +121,13 @@
     try { sessionStorage.setItem('sv_brokers_lead', JSON.stringify(data)) } catch (e) {}
     var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = ES ? 'Enviando…' : 'Sending…';
     var go = function () { location.href = ES ? 'gracias.html' : 'thanks.html' };
-    if (!C.webhookUrl) { go(); return }
+    if (!C.brokersWebhookUrl) { go(); return }
     var done = false, finish = function () { if (!done) { done = true; go() } };
     setTimeout(finish, 4000);
-    fetch(C.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true })
+    fetch(C.brokersWebhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true })
       .then(finish)
       .catch(function () {
-        fetch(C.webhookUrl, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data), keepalive: true }).then(finish, finish);
+        fetch(C.brokersWebhookUrl, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data), keepalive: true }).then(finish, finish);
       });
   });
 })();

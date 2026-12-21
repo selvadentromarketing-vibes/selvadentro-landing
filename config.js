@@ -8,6 +8,13 @@ window.SV_CONFIG = {
   // Si queda vacío, el lead se manda directo a WhatsApp con su recorrido prellenado.
   webhookUrl: "https://services.leadconnectorhq.com/hooks/crN2IhAuOBAl7D8324yI/webhook-trigger/0cf6ff5c-5391-49c6-ad3c-bffce738c433",
 
+  // ===== Pauta de BROKERS (brokers-es / brokers-en) =====
+  // Va a un sistema aparte: NO usa el webhook ni el WhatsApp de arriba.
+  // Webhook del workflow exclusivo de brokers (leads solo para Fernando Cordova).
+  brokersWebhookUrl: "",
+  // WhatsApp de Fernando Cordova, solo dígitos con lada. Vacío = se oculta el botón en la página de gracias.
+  brokersWhatsapp: "",
+
   // Meta Pixel ID (solo números). Vacío = no se carga.
   metaPixelId: "680727997874671",
 
