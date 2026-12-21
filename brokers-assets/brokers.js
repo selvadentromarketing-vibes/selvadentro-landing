@@ -50,11 +50,10 @@
     try { lead = JSON.parse(sessionStorage.getItem('sv_brokers_lead') || '{}') } catch (e) {}
     var wa = document.getElementById('wa');
     if (C.brokersWhatsapp) {
-      var who = lead.first_name ? (ES ? ', soy ' : ', I\'m ') + lead.first_name : '';
-      var firm = lead.brokerage ? (ES ? ' de ' : ' from ') + lead.brokerage : '';
+      var nm = lead.first_name || '';
       var txt = ES
-        ? 'Hola' + who + firm + '. Soy broker y acabo de dejar mis datos para conocer el programa de brokers de Selvadentro y agendar un recorrido.'
-        : 'Hi' + who + firm + '. I\'m a broker and just left my details to learn about the Selvadentro broker program and book a tour.';
+        ? 'Hola Fernando' + (nm ? ', soy ' + nm : '') + '. Acabo de registrarme en el programa de brokers de Selvadentro.'
+        : 'Hi Fernando' + (nm ? ', I\'m ' + nm : '') + '. I just signed up for the Selvadentro broker program.';
       wa.href = 'https://wa.me/' + C.brokersWhatsapp + '?text=' + encodeURIComponent(txt);
     } else wa.style.display = 'none';
     if (lead.email && !sessionStorage.getItem('sv_brokers_converted')) {
@@ -98,6 +97,7 @@
   var err = form.querySelector('.err'), E = form.elements;
   var fStarted = false, fstart = function () { if (!fStarted) { fStarted = true; track('FormStart') } };
   form.addEventListener('focusin', fstart); form.addEventListener('input', fstart);
+  var sending = false;
   form.addEventListener('submit', function (e) {
     e.preventDefault(); err.textContent = '';
     if (E['website'].value) return;
@@ -106,28 +106,39 @@
     if (name.split(/\s+/).length < 2) { err.textContent = ES ? 'Escribe tu nombre completo.' : 'Please enter your full name.'; E['name'].focus(); return }
     if (digits.length < 10) { err.textContent = ES ? 'Escribe tu WhatsApp con lada.' : 'Please enter your WhatsApp with country code.'; E['phone'].focus(); return }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = ES ? 'Revisa tu correo.' : 'Please check your email.'; E['email'].focus(); return }
-    if (phone.charAt(0) !== '+') {
+    if (phone.charAt(0) === '+') phone = '+' + digits;
+    else {
       if (!ES && digits.length === 10) { err.textContent = 'Please add your country code, e.g. +52 or +1.'; E['phone'].focus(); return }
       phone = (digits.length === 10 ? '+52' : '+') + digits;
     }
-    var parts = name.split(/\s+/);
+    if (sending) return;
+    var parts = name.split(/\s+/), workType = E['work_type'].value;
     var data = {
       name: name, first_name: parts[0], last_name: parts.slice(1).join(' '), email: email, phone: phone,
-      offer: OFFER, variant: VARIANT, language: ES ? 'es' : 'en', brokerage: E['brokerage'].value.trim(),
-      source: body.dataset.source, page: location.href.split('?')[0]
+      work_type: workType,
+      brokerage: /independ/i.test(workType) ? '' : E['brokerage'].value.trim(),
+      interest: E['interest'].value,
+      language: ES ? 'es' : 'en', source: body.dataset.source,
+      utm_source: attr.utm_source || '', utm_medium: attr.utm_medium || '', utm_campaign: attr.utm_campaign || '',
+      utm_content: attr.utm_content || '', utm_term: attr.utm_term || '', fbclid: attr.fbclid || '',
+      page: location.href.split('?')[0]
     };
-    form.querySelectorAll('select').forEach(function (sel) { data[sel.name] = sel.value });
-    for (var k in attr) data[k] = attr[k];
-    try { sessionStorage.setItem('sv_brokers_lead', JSON.stringify(data)) } catch (e) {}
-    var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = ES ? 'Enviando…' : 'Sending…';
-    var go = function () { location.href = ES ? 'gracias.html' : 'thanks.html' };
-    if (!C.brokersWebhookUrl) { go(); return }
-    var done = false, finish = function () { if (!done) { done = true; go() } };
-    setTimeout(finish, 4000);
-    fetch(C.brokersWebhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true })
-      .then(finish)
-      .catch(function () {
-        fetch(C.brokersWebhookUrl, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data), keepalive: true }).then(finish, finish);
-      });
+    var btn = form.querySelector('button'), label = btn.textContent;
+    var fail = function () {
+      sending = false; btn.disabled = false; btn.textContent = label;
+      err.textContent = ES ? 'No pudimos enviar tus datos. Revisa tu conexión e inténtalo de nuevo.' : 'We couldn’t send your details. Check your connection and try again.';
+    };
+    if (!C.brokersWebhookUrl) { fail(); return }
+    sending = true; btn.disabled = true; btn.textContent = ES ? 'Enviando…' : 'Sending…';
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort() }, 15000);
+    fetch(C.brokersWebhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status !== 200) return fail();
+        try { sessionStorage.setItem('sv_brokers_lead', JSON.stringify(data)); sessionStorage.removeItem('sv_brokers_converted') } catch (e) {}
+        location.href = ES ? 'gracias.html' : 'thanks.html';
+      })
+      .catch(function () { clearTimeout(timer); fail() });
   });
 })();

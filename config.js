@@ -11,9 +11,9 @@ window.SV_CONFIG = {
   // ===== Pauta de BROKERS (brokers-es / brokers-en) =====
   // Va a un sistema aparte: NO usa el webhook ni el WhatsApp de arriba.
   // Webhook del workflow exclusivo de brokers (leads solo para Fernando Cordova).
-  brokersWebhookUrl: "",
+  brokersWebhookUrl: "https://services.leadconnectorhq.com/hooks/crN2IhAuOBAl7D8324yI/webhook-trigger/12f0e553-980c-4a62-b19e-9a687702311d",
   // WhatsApp de Fernando Cordova, solo dígitos con lada. Vacío = se oculta el botón en la página de gracias.
-  brokersWhatsapp: "",
+  brokersWhatsapp: "5214777290998",
 
   // Meta Pixel ID (solo números). Vacío = no se carga.
   metaPixelId: "680727997874671",
