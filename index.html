@@ -45,11 +45,14 @@
   </div>
 
   <form class="panel" id="booking" novalidate>
+    <p class="intro">Recorrido privado para conocer terrenos en venta en Selvadentro.</p>
     <h3>¿Qué día vienes y cuántos son?</h3>
     <span class="lbl">Elige el día</span>
     <div class="days"></div>
     <span class="lbl">Personas</span>
     <div class="count"><button type="button" data-minus aria-label="-">−</button><output>2</output><button type="button" data-plus aria-label="+">+</button></div>
+    <span class="lbl" id="budget-lbl">Presupuesto aproximado (MXN)</span>
+    <div class="budget" role="group" aria-labelledby="budget-lbl"><button type="button" class="chip" data-v="Menos de $2 M">Menos de $2 M</button><button type="button" class="chip" data-v="$2 M – $3 M">$2 M – $3 M</button><button type="button" class="chip" data-v="$3 M – $5 M">$3 M – $5 M</button><button type="button" class="chip" data-v="Más de $5 M">Más de $5 M</button><button type="button" class="chip" data-v="Aún no lo sé">Aún no lo sé</button></div>
 
     <label class="lbl" for="name">Nombre completo</label><input id="name" name="name" autocomplete="name" required>
     <div class="grid2">

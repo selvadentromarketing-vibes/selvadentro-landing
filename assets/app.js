@@ -13,6 +13,7 @@
       errName: 'Escribe tu nombre completo.',
       errPhone: 'Escribe tu WhatsApp con lada (ej. +52 984 123 4567).',
       errEmail: 'Revisa tu email.',
+      errBudget: 'Elige tu presupuesto aproximado.',
       errTime: 'Elige un horario.',
       errHotel: 'Dinos tu hotel o zona para pasar por ti.',
       sending: 'Enviando…',
@@ -31,6 +32,7 @@
       errName: 'Please enter your full name.',
       errPhone: 'Please enter your WhatsApp with country code (e.g. +1 555 123 4567).',
       errEmail: 'Please check your email.',
+      errBudget: 'Please choose your approximate budget.',
       errTime: 'Please pick a time.',
       errHotel: 'Tell us your hotel or area so we can pick you up.',
       sending: 'Sending…',
@@ -146,7 +148,7 @@
     return p;
   };
   var now = nowParts();
-  var state = { dayIdx: 0, people: 2 };
+  var state = { dayIdx: 0, people: 2, budget: '' };
   var days = [];
   var base = Date.UTC(now.year, now.month - 1, now.day);
   // si ya pasó el último horario de hoy, el primer día es mañana
@@ -168,15 +170,22 @@
   form.querySelector('[data-minus]').addEventListener('click', function () { state.people = Math.max(1, state.people - 1); render() });
   form.querySelector('[data-plus]').addEventListener('click', function () { state.people = Math.min(12, state.people + 1); render() });
 
+  // Presupuesto (obligatorio): chips como los del día; el valor viaja en "budget"
+  var budgetChips = form.querySelectorAll('.budget .chip');
+  budgetChips.forEach(function (b) {
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { state.budget = b.getAttribute('data-v'); render(); if (err.textContent === T.errBudget) err.textContent = '' });
+  });
+
   function dayLabel(d) { return (d.isToday ? T.today + ' ' : d.dow + ' ') + d.n + ' ' + d.mon }
 
   function render() {
     dayWrap.querySelectorAll('.day').forEach(function (b, i) { b.classList.toggle('sel', i === state.dayIdx) });
+    budgetChips.forEach(function (b) { var on = b.getAttribute('data-v') === state.budget; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false') });
     form.querySelector('.count output').textContent = state.people + ' ' + (state.people === 1 ? T.person : T.people);
   }
-  render();
-
   var err = form.querySelector('.err');
+  render();
   /* ---------- embudo del formulario (Clarity + Pixel) ---------- */
   var once = {}, fire = function (n) { if (!once[n]) { once[n] = 1; SV_track(n) } };
   if ('IntersectionObserver' in window) {
@@ -198,6 +207,7 @@
     if (form.elements['website'].value) return; // honeypot
     var name = form.elements['name'].value.trim(), phone = form.elements['phone'].value.trim(), email = form.elements['email'].value.trim();
     var digits = phone.replace(/\D/g, '');
+    if (budgetChips.length && !state.budget) { err.textContent = T.errBudget; budgetChips[0].focus(); return }
     if (name.split(/\s+/).length < 2) { err.textContent = T.errName; form.elements['name'].focus(); return }
     if (digits.length < 10) { err.textContent = T.errPhone; form.elements['phone'].focus(); return }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = T.errEmail; form.elements['email'].focus(); return }
@@ -210,7 +220,7 @@
       phone: phone, email: email,
       tour_date: d.iso, tour_time: '', tour_datetime: d.iso,
       day_label: dayLabel(d), time: '',
-      people: state.people, meet: '', meet_label: '', hotel: '', residence: '', budget: '',
+      people: state.people, meet: '', meet_label: '', hotel: '', residence: '', budget: state.budget,
       language: LANG, source: 'landing-vsl-tulum', page: location.href.split('?')[0]
     };
     for (var k in attr) data[k] = attr[k];

@@ -45,11 +45,14 @@
   </div>
 
   <form class="panel" id="booking" novalidate>
+    <p class="intro">Private visit to see lots for sale at Selvadentro.</p>
     <h3>Which day, and how many of you?</h3>
     <span class="lbl">Choose a day</span>
     <div class="days"></div>
     <span class="lbl">People</span>
     <div class="count"><button type="button" data-minus aria-label="-">−</button><output>2</output><button type="button" data-plus aria-label="+">+</button></div>
+    <span class="lbl" id="budget-lbl">Approximate budget (USD)</span>
+    <div class="budget" role="group" aria-labelledby="budget-lbl"><button type="button" class="chip" data-v="Under $100K">Under $100K</button><button type="button" class="chip" data-v="$100K – $200K">$100K – $200K</button><button type="button" class="chip" data-v="$200K – $300K">$200K – $300K</button><button type="button" class="chip" data-v="Over $300K">Over $300K</button><button type="button" class="chip" data-v="Not sure yet">Not sure yet</button></div>
 
     <label class="lbl" for="name">Full name</label><input id="name" name="name" autocomplete="name" required>
     <div class="grid2">
