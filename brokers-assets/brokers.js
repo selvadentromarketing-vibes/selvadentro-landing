@@ -82,6 +82,7 @@
       if (!v.muted && !started) { started = true; track('VideoPlay') }
       if (!v.muted) [25, 50, 75, 95].forEach(function (m) { if (!marks[m] && p >= m) { marks[m] = 1; track('VideoProgress_' + m) } });
     });
+    if (window.SV_vslFullscreen) SV_vslFullscreen(box, v, track);
     // autoplay silenciado; el visitante lo pone con sonido
     v.play().catch(function () {});
   });

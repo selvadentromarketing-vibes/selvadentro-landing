@@ -96,6 +96,12 @@
   if (box) {
     var v = box.querySelector('video'), prog = box.querySelector('.prog i'), clock = box.querySelector('.clock');
     var src = (C.video || {})[LANG], poster = (C.poster || {})[LANG];
+    // Las rutas de config.js son relativas a la raíz del sitio (donde está config.js): desde /en/
+    // "assets/vsl-en.mp4" se pedía como /en/assets/vsl-en.mp4 (no existe) y salía "Video coming soon".
+    var cfg = document.querySelector('script[src$="config.js"]');
+    var raiz = cfg ? cfg.src.replace(/config\.js(\?.*)?$/, '') : location.href;
+    var abs = function (u) { try { return u ? new URL(u, raiz).href : u } catch (e) { return u } };
+    src = abs(src); poster = abs(poster);
     var fmt = function (s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) };
     if (poster) v.poster = poster;
     v.src = src; v.muted = true; v.playsInline = true; v.preload = 'metadata';
@@ -125,6 +131,7 @@
     v.addEventListener('click', function () { if (v.paused) start(true); else v.pause() });
     v.addEventListener('pause', function () { box.classList.remove('playing') });
     v.addEventListener('play', function () { box.classList.add('playing') });
+    if (window.SV_vslFullscreen) SV_vslFullscreen(box, v, SV_track);
     // autoplay silenciado, como en reels
     v.play().then(function () { box.classList.add('playing') }).catch(function () {});
   }
